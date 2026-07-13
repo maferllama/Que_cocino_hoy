@@ -1,0 +1,542 @@
+/* =========================================================
+   ¿Qué Cocino Hoy? — styles.css
+   Variables de color, tipografía y grid responsiva (NFR-02)
+   ========================================================= */
+
+:root {
+  --color-accent: #E28743;
+  --color-accent-dark: #C46A2B;
+  --color-accent-light: #FBEBDB;
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-text: #2B241E;
+  --color-text-muted: #7A6F65;
+  --color-border: #ECE4DA;
+  --color-gold: #D9A441;
+  --color-error-bg: #FDECEC;
+  --color-error-text: #B3261E;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-card: 0 4px 14px rgba(43, 36, 30, 0.08);
+  --shadow-card-hover: 0 10px 24px rgba(43, 36, 30, 0.14);
+  --shadow-modal: 0 20px 60px rgba(43, 36, 30, 0.25);
+
+  --font-display: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --header-height: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--color-accent-dark);
+}
+
+/* Accesibilidad: foco visible (NFR requerido por buenas prácticas) */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   HEADER — Módulo de Navegación y Control (Sticky Header)
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.header__title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.header__avatar {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-accent-light);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.header__avatar-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  background: #3CB371;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+}
+
+/* =========================================================
+   APP CONTAINER
+   ========================================================= */
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 32px 60px;
+}
+
+/* =========================================================
+   SEARCHBAR — Fila del Buscador Centralizado
+   ========================================================= */
+.searchbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.searchbar__input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  background: var(--color-surface);
+}
+
+.searchbar__select {
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: 0.95rem;
+  min-width: 170px;
+}
+
+.searchbar__btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.searchbar__btn:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   HERO CTA — Botón de Generación Aleatoria
+   ========================================================= */
+.hero-cta {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.hero-cta__btn {
+  width: 100%;
+  max-width: 560px;
+  padding: 18px 28px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-cta__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.hero-cta__btn:active {
+  transform: translateY(0);
+}
+
+.hero-cta__hint {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   STATUS MESSAGE (TC02 — Control de Errores)
+   ========================================================= */
+.status-message {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  border: 1px solid #F3C6C4;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* =========================================================
+   MENU GRID — Módulo del Tablero Diario (3.2)
+   display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+   ========================================================= */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.menu-column__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.menu-column__title {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.menu-column__tag {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  background: var(--color-accent-light);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.menu-column__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* =========================================================
+   RECIPE CARD
+   ========================================================= */
+.recipe-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.recipe-card__image-wrap {
+  position: relative;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.recipe-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recipe-card__time {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.recipe-card__body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.recipe-card__title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.recipe-card__category {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.recipe-card__btn {
+  margin-top: auto;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-gold);
+  background: transparent;
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.recipe-card__btn:hover {
+  background: var(--color-gold);
+  color: #fff;
+}
+
+/* Skeleton loading state (NFR-01) */
+.skeleton-card {
+  height: 260px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(100deg, var(--color-border) 30%, #f5efe6 50%, var(--color-border) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.empty-column-msg {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  padding: 24px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* =========================================================
+   MODAL — Ver Receta
+   ========================================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 36, 30, 0.55);
+}
+
+.modal__dialog {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  max-width: 640px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-modal);
+  padding: 0;
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  font-size: 1rem;
+  z-index: 2;
+}
+
+.modal__content img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.modal__content-body {
+  padding: 22px 26px 28px;
+}
+
+.modal__content-body h2 {
+  margin-top: 0;
+  color: var(--color-accent-dark);
+}
+
+.modal__meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.modal__meta span {
+  font-size: 0.75rem;
+  background: var(--color-accent-light);
+  color: var(--color-accent-dark);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.modal__ingredients {
+  columns: 2;
+  gap: 24px;
+  padding-left: 18px;
+  margin-bottom: 20px;
+}
+
+.modal__ingredients li {
+  break-inside: avoid;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.modal__instructions {
+  font-size: 0.92rem;
+  white-space: pre-line;
+  color: var(--color-text);
+}
+
+/* =========================================================
+   RESPONSIVE — NFR-02: Mobile-First / Desktop-Adapt
+   Tres columnas -> una sola columna en móvil
+   ========================================================= */
+@media (max-width: 900px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .searchbar {
+    flex-wrap: wrap;
+  }
+
+  .searchbar__input {
+    flex-basis: 100%;
+  }
+
+  .modal__ingredients {
+    columns: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    padding: 12px 16px;
+  }
+
+  .app {
+    padding: 20px 16px 40px;
+  }
+
+  .header__title {
+    font-size: 1.1rem;
+  }
+}
+
+/* Respeta preferencia de reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

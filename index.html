@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Qué Cocino Hoy? — Menú del día</title>
+  <meta name="description" content="Plataforma web para armar tu menú del día (desayuno, comida y cena) usando recetas reales de TheMealDB.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER (Sticky) ===================== -->
+  <header class="header" id="header">
+    <div class="header__brand">
+      <span class="header__logo" aria-hidden="true">🍴</span>
+      <h1 class="header__title">¿Qué Cocino Hoy?</h1>
+    </div>
+    <button class="header__avatar" type="button" aria-label="Configuración de usuario">
+      <span class="header__avatar-icon">👤</span>
+      <span class="header__avatar-dot" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main class="app">
+
+    <!-- ===================== FILA DEL BUSCADOR ===================== -->
+    <section class="searchbar" aria-label="Buscador de recetas">
+      <input
+        id="searchInput"
+        class="searchbar__input"
+        type="text"
+        placeholder="Ingresa el nombre del platillo o un ingrediente clave (ej. Tomato, Beef)..."
+        autocomplete="off"
+      >
+      <select id="categorySelect" class="searchbar__select" aria-label="Filtrar por categoría">
+        <option value="">Categoría: Todo</option>
+        <option value="Vegetarian">Vegetariano</option>
+        <option value="Chicken">Pollo</option>
+        <option value="Breakfast">Desayunos</option>
+        <option value="Seafood">Mariscos</option>
+        <option value="Beef">Res</option>
+        <option value="Pasta">Pasta</option>
+        <option value="Side">Guarnición</option>
+      </select>
+      <button id="searchBtn" class="searchbar__btn" type="button">
+        <span aria-hidden="true">🔎</span> Buscar
+      </button>
+    </section>
+
+    <!-- ===================== HERO CTA ===================== -->
+    <section class="hero-cta">
+      <button id="randomMenuBtn" class="hero-cta__btn" type="button">
+        🎲 Generar Menú Completo Aleatorio
+      </button>
+      <p class="hero-cta__hint">¿No sabes qué cocinar? Crea tres platos aleatorios al instante</p>
+    </section>
+
+    <!-- ===================== MENSAJE DE ERROR / ESTADO ===================== -->
+    <div id="statusMessage" class="status-message" role="status" aria-live="polite" hidden></div>
+
+    <!-- ===================== GRID PRINCIPAL DE 3 COLUMNAS ===================== -->
+    <section class="menu-grid">
+
+      <div class="menu-column" data-column="breakfast">
+        <div class="menu-column__header">
+          <h2 class="menu-column__title">
+            <span aria-hidden="true">🌅</span> Desayuno
+          </h2>
+          <span class="menu-column__tag">c=Breakfast</span>
+        </div>
+        <div class="menu-column__cards" id="breakfastCards">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+
+      <div class="menu-column" data-column="lunch">
+        <div class="menu-column__header">
+          <h2 class="menu-column__title">
+            <span aria-hidden="true">🍲</span> Comida
+          </h2>
+          <span class="menu-column__tag">c=Beef/Chicken</span>
+        </div>
+        <div class="menu-column__cards" id="lunchCards">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+
+      <div class="menu-column" data-column="dinner">
+        <div class="menu-column__header">
+          <h2 class="menu-column__title">
+            <span aria-hidden="true">🌙</span> Cena
+          </h2>
+          <span class="menu-column__tag">c=Vegetarian/Seafood</span>
+        </div>
+        <div class="menu-column__cards" id="dinnerCards">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>🍴 ¿Qué Cocino Hoy? — Datos de recetas provistos por <a href="https://www.themealdb.com/" target="_blank" rel="noopener noreferrer">TheMealDB</a>.</p>
+  </footer>
+
+  <!-- ===================== MODAL DE DETALLE DE RECETA ===================== -->
+  <div id="recipeModal" class="modal" hidden aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-close-modal aria-label="Cerrar">✕</button>
+      <div id="modalContent" class="modal__content">
+        <!-- Se inyecta dinámicamente vía main.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
